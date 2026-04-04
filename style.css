@@ -1,0 +1,366 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.video-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.video-background video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: -1;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    line-height: 1.6;
+    color: #fff;
+}
+
+.wrapper {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    grid-template-areas:
+        "sidebar centerheader"
+        "sidebar content";
+    gap: 20px;
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 0 20px;
+    flex: 1;
+}
+
+.sidebar {
+    grid-area: sidebar;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 25px 20px;
+    position: sticky;
+    top: 20px;
+}
+
+.sidebar-menu ul {
+    list-style: none;
+}
+
+.sidebar-menu li {
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    padding-bottom: 12px;
+}
+
+.sidebar-menu a {
+    color: #fff;
+    text-decoration: none;
+    display: block;
+    padding: 10px 15px;
+    border-radius: 12px;
+    transition: all 0.3s;
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateX(5px);
+}
+
+.sidebar-info {
+    margin-top: 35px;
+    padding: 18px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+}
+
+.sidebar-info h3 {
+    color: #ffd966;
+    margin-bottom: 12px;
+    font-size: 1.2em;
+}
+
+.sidebar-info p {
+    margin: 8px 0;
+}
+
+.center-header {
+    grid-area: centerheader;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 35px;
+    text-align: center;
+}
+
+.center-header h1 {
+    background: linear-gradient(135deg, #ffd89b, #c7e9fb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 3.2em;
+    margin-bottom: 15px;
+}
+
+.center-header .tagline {
+    color: #ffd966;
+    font-size: 1.4em;
+}
+
+.content {
+    grid-area: content;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(12px);
+    padding: 35px;
+    border-radius: 20px;
+}
+
+.content h2 {
+    color: #ffd966;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+}
+
+.services-list {
+    list-style: none;
+}
+
+.services-list li {
+    padding-left: 35px;
+    margin-bottom: 12px;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.services-list li:hover {
+    transform: translateX(10px);
+}
+
+.services-list li::before {
+    content: "✅";
+    position: absolute;
+    left: 0;
+}
+
+.price-factors {
+    margin: 15px 0 15px 25px;
+}
+
+.price-factors li {
+    margin: 8px 0;
+}
+
+.pricing-note {
+    margin-top: 15px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    color: white;
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+.contact-btn:hover {
+    transform: scale(1.05) translateY(-3px);
+}
+
+.phone { background: linear-gradient(135deg, #11998e, #38ef7d); }
+.telegram { background: #0088cc; }
+.viber { background: #7360f2; }
+
+.review-links {
+    display: flex;
+    gap: 15px;
+    margin: 15px 0;
+    flex-wrap: wrap;
+}
+
+.review-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    color: white;
+    transition: all 0.3s;
+}
+
+.review-btn:hover {
+    transform: translateY(-3px);
+}
+
+.telegram-review { background: #0088cc; }
+.viber-review { background: #7360f2; }
+
+.reviews-note {
+    margin-top: 10px;
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+.faq-item p {
+    margin: 12px 0;
+}
+
+.main-footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    margin-top: 40px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "centerheader"
+            "sidebar"
+            "content";
+        gap: 15px;
+        margin: 10px;
+        padding: 0;
+    }
+    
+    .sidebar {
+        position: static;
+        width: 100%;
+        padding: 15px;
+    }
+    
+    .sidebar-menu ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+    }
+    
+    .sidebar-menu li {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+    
+    .sidebar-menu a {
+        padding: 8px 16px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 30px;
+        font-size: 14px;
+    }
+    
+    .sidebar-info {
+        text-align: center;
+        margin-top: 20px;
+    }
+    
+    .sidebar-info p {
+        display: inline-block;
+        margin: 5px 10px;
+    }
+    
+    .center-header {
+        padding: 20px;
+    }
+    
+    .center-header h1 {
+        font-size: 2em;
+    }
+    
+    .center-header .tagline {
+        font-size: 1em;
+    }
+    
+    .content {
+        padding: 20px;
+    }
+    
+    .content h2 {
+        font-size: 1.5em;
+    }
+    
+    .services-list li {
+        font-size: 0.95em;
+        padding-left: 30px;
+    }
+    
+    .services-list li::before {
+        font-size: 1.1em;
+    }
+    
+    .contacts {
+        gap: 12px;
+    }
+    
+    .contact-btn {
+        padding: 12px;
+        font-size: 1em;
+    }
+    
+    .review-links {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .review-btn {
+        justify-content: center;
+        padding: 10px 20px;
+        font-size: 0.95em;
+    }
+    
+    .pricing-note, .faq-item p {
+        font-size: 0.95em;
+    }
+    
+    .main-footer {
+        font-size: 0.8em;
+        padding: 15px;
+    }
+    
+    .wrapper {
+        padding: 0;
+    }
+}
